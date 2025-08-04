@@ -3,6 +3,7 @@
 * use-package initialization
 
 #+BEGIN_SRC emacs-lisp
+  ;;; -*- lexical-binding: t -*-
   (require 'package)
 
   (setq package-archives '(("org" . "https://orgmode.org/elpa/")
@@ -26,14 +27,13 @@
   (require 'use-package-ensure)
   (setq use-package-always-ensure t)
 
-  (exec-path-from-shell-initialize)
 #+END_SRC
 
 * Global Settings
 #+BEGIN_SRC emacs-lisp
-(use-package smartparens
-  :config (smartparens-global-mode 1))
-(global-auto-revert-mode 1)
+  ;; (use-package smartparens
+  ;;   :config (smartparens-global-mode 1))
+  (global-auto-revert-mode 1)
 #+END_SRC
 
 Smooth scrolling.
@@ -61,7 +61,7 @@ Scrolling without moving cursor
 
 Truncating Long Lines
 #+BEGIN_SRC emacs-lisp
-(set-default 'truncate-lines t)
+;;(set-default 'truncate-lines t)
 #+END_SRC
 
 #+BEGIN_SRC emacs-lisp
@@ -70,9 +70,9 @@ Truncating Long Lines
 
 Fill column stuff
 #+BEGIN_SRC emacs-lisp
-(use-package fill-column-indicator
-  :config (setq-default auto-fill-mode t)
-          (setq-default fill-column 80))
+  ;; (use-package fill-column-indicator
+  ;;   :config (setq-default auto-fill-mode t)
+  ;;           (setq-default fill-column 80))
 #+END_SRC
 
 RevealJS
@@ -83,12 +83,13 @@ RevealJS
 
 Custom
 #+BEGIN_SRC emacs-lisp
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(js-indent-level 8))
+  (custom-set-variables
+   ;; custom-set-variables was added by Custom.
+   ;; If you edit it by hand, you could mess it up, so be careful.
+   ;; Your init file should contain only one such instance.
+   ;; If there is more than one, they won't work right.
+   ;; '(js-indent-level 8)
+   )
 #+END_SRC
 
 Org Mode
@@ -98,16 +99,16 @@ Org Mode
 
 Ace Jump Mode
 #+BEGIN_SRC emacs-lisp
-(use-package ace-jump-mode
- :bind ("C-." . ace-jump-mode))
+  ;; (use-package ace-jump-mode
+  ;;  :bind ("C-." . ace-jump-mode))
 #+END_SRC
 
 Treemacs
 #+begin_src emacs-lisp
   (use-package treemacs
     :config (progn
-	      (treemacs-git-mode 'simple)
-	      (treemacs-hide-gitignored-files-mode t))
+              (treemacs-git-mode 'simple)
+              (treemacs-hide-gitignored-files-mode t))
     :bind ("M-0" . treemacs-select-window))
 
   (use-package treemacs-projectile
@@ -147,72 +148,75 @@ Search Results: Use Same Buffer
 #+end_src
 
 ** Window Navigation
-   #+begin_src emacs-lisp
-     (windmove-default-keybindings)
-   #+end_src
+#+begin_src emacs-lisp
+  (windmove-default-keybindings)
+#+end_src
 
 * Theming
 #+BEGIN_SRC emacs-lisp
-(load-theme 'tango-dark t)
+  (load-theme 'tango-dark t)
 #+END_SRC
 
 * Language Settings
 ** All Programming Languages
 #+BEGIN_SRC emacs-lisp
-        (add-hook 'prog-mode-hook (lambda ()
-                                    (subword-mode 1)
-                                    (display-line-numbers-mode)))
+  (add-hook 'prog-mode-hook (lambda ()
+                              (subword-mode 1)
+                              (display-line-numbers-mode)))
 
-        (use-package projectile
-          :ensure t
-          :init
-          (setq projectile-project-search-path '("~/workspace/" "~/workspace/haskell"))
-          (projectile-mode +1)
+  (use-package projectile
+    :ensure t
+    :init
+    (setq projectile-project-search-path '("~/workspace/" "~/workspace/haskell" "~/projects"))
+    (projectile-mode +1)
 
-          :config
-          (define-key projectile-mode-map (kbd "s-p") 'projectile-command-map)
-          (define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map)
-          (setq projectile-completion-system 'ivy))
+    :config
+    (define-key projectile-mode-map (kbd "s-p") 'projectile-command-map)
+    (define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map)
+    (setq projectile-completion-system 'ivy))
 
-        (use-package projectile-ripgrep)
+  (use-package ripgrep)
 
-        (use-package paredit
-          :hook ((clojure-mode scheme-mode lisp-mode lisp-interaction-mode emacs-lisp-mode org-mode) . paredit-mode))
+  (use-package projectile-ripgrep)
 
-  ;; (use-package yasnippet
-  ;;   :config (yas-reload-all)
-  ;;   :hook (prog-mode . (lambda ()
-  ;;                        (subword-mode t)
-  ;;                        (yas-minor-mode t)
-  ;;                        (projectile-mode +1))))
+  (use-package paredit
+    :hook ((clojure-mode scheme-mode lisp-mode lisp-interaction-mode emacs-lisp-mode org-mode) . paredit-mode))
 
-        ;; Language Server Protocol (LSP)
-        (use-package lsp-mode
-          :init (progn
-                  (setq lsp-headerline-breadcrumb-enable nil)
-                  (setq lsp-keymap-prefix "C-c l"))
-          ;; :hook (prog-mode . lsp-mode)
-          :commands lsp
-          ;;:bind (("M-." . lsp-find-definition))
-          )
-        ;;(require 'lsp-clients)
-        (require 'lsp-ui)
-        (add-hook 'lsp-mode-hook 'lsp-ui-mode)
-        (add-hook 'lsp-mode-hook 'lsp-enable-imenu)
+  (use-package yasnippet
+    :config (yas-reload-all)
+    :hook (prog-mode . (lambda ()
+                         (subword-mode t)
+                         (yas-minor-mode t)
+                         (projectile-mode +1))))
 
-        (use-package lsp-ui
-          :hook (prog-mode . lsp-ui-mode)
-          ;; :config
-          ;; (setq lsp-ui-doc-position 'bottom)
-          )
+  ;; Language Server Protocol (LSP)
+  ;; (use-package lsp-mode
+  ;;             :init (progn
+  ;;                     (setq lsp-headerline-breadcrumb-enable nil)
+  ;;                     (setq lsp-keymap-prefix "C-c l"))
+  ;;             ;; :hook (prog-mode . lsp-mode)
+  ;;             :commands lsp
+  ;;             ;;:bind (("M-." . lsp-find-definition))
+  ;;             )
+  ;;
+  ;; (require 'lsp-clients)
+  ;; (require 'lsp-ui)
+  ;; (add-hook 'lsp-mode-hook 'lsp-ui-mode)
+  ;; (add-hook 'lsp-mode-hook 'lsp-enable-imenu)
 
-        (use-package magit)
+  ;; (use-package lsp-ui
+  ;;   :hook (prog-mode . lsp-ui-mode)
+  ;;   ;; :config
+  ;;   ;; (setq lsp-ui-doc-position 'bottom)
+  ;;   )
 
-        (use-package dockerfile-mode
-          :init (add-to-list 'auto-mode-alist '("Dockerfile\\'" . dockerfile-mode)))
+  (use-package magit)
 
-        (use-package company
-          :hook (prog-mode . company-mode))
+  (use-package dockerfile-mode
+    :init (add-to-list 'auto-mode-alist '("Dockerfile\\'" . dockerfile-mode)))
+
+  (use-package company
+    :hook (prog-mode . company-mode))
 #+END_SRC
 
 ** Binary
@@ -240,15 +244,14 @@ Search Results: Use Same Buffer
 #+END_SRC
 
 ** Elm
-   #+begin_src emacs-lisp
-     (use-package elm-mode
-       :config
-       (setq indent-tabs-mode nil)
-       (setq lsp-elm-elm-language-server-path "/home/tim/.nvm/versions/node/v16.4.0/bin/elm-language-server")
-                                             ;;(setq elm-tags-on-save t)
-       :hook (elm-mode . lsp)
-       )
-   #+end_src
+#+begin_src emacs-lisp
+  (use-package elm-mode
+    :config
+    (setq indent-tabs-mode nil)
+    (setq lsp-elm-elm-language-server-path "/home/tim/.nvm/versions/node/v16.4.0/bin/elm-language-server")
+                                          ;;(setq elm-tags-on-save t)
+    :hook (elm-mode . lsp))
+#+end_src
 
 ** Graphviz
 #+BEGIN_SRC emacs-lisp
@@ -257,42 +260,43 @@ Search Results: Use Same Buffer
 
 ** Haskell
 #+BEGIN_SRC emacs-lisp
-    (use-package haskell-mode
-    :hook ((haskell-mode . direnv-mode))
-       :bind (([f8] . haskell-navigate-imports)
-              ("C-c C-l" . 'haskell-process-load-or-reload)
-              ("C-c C-c" . 'haskell-compile)
-              ("C-c C-z" . 'haskell-interactive-switch)
-              ("C-c C-n C-t" . 'haskell-process-do-type)
-              ("C-c C-n C-i" . 'haskell-process-do-info)
-              ("C-c C-n C-c" . 'haskell-process-cabal-build)
-              ("C-c C-n c" . 'haskell-process-cabal)
-            ("M-." . 'xref-find-definitions))
-      :custom
-      (haskell-tags-on-save t)
-      (haskell-stylish-on-save t))
+  (use-package haskell-mode
+    ;;:hook ((haskell-mode . direnv-mode))
+    :bind (([f8] . haskell-navigate-imports)
+           ("C-c C-l" . 'haskell-process-load-or-reload)
+           ("C-c C-c" . 'haskell-compile)
+           ;;("C-c C-z" . 'haskell-interactive-switch)
+           ("C-c C-n C-t" . 'haskell-process-do-type)
+           ("C-c C-n C-i" . 'haskell-process-do-info)
+           ("C-c C-n C-c" . 'haskell-process-cabal-build)
+           ("C-c C-n c" . 'haskell-process-cabal)
+           ("M-." . 'xref-find-definitions))
+    :custom
+    (haskell-tags-on-save t)
+    (haskell-stylish-on-save t))
 
-    ;; (use-package lsp-haskell
-    ;;   :defer t
+  ;; (use-package lsp-haskell
+  ;;   :defer t
 
-    ;;   :init
-    ;;   (add-hook 'haskell-mode-hook 'lsp-deferred)
-    ;;   (add-hook 'haskell-literate-mode-hook #'lsp)
+  ;;   :init
+  ;;   (add-hook 'haskell-mode-hook 'lsp-deferred)
+  ;;   (add-hook 'haskell-literate-mode-hook #'lsp)
 
-    ;;   :custom
-    ;;   (lsp-haskell-plugin-import-lens-code-lens-on nil)
-    ;;   (lsp-haskell-formatting-provider "stylish-haskell"))
+  ;;   :custom
+  ;;   (lsp-haskell-plugin-import-lens-code-lens-on nil)
+  ;;   (lsp-haskell-formatting-provider "stylish-haskell"))
 
-    (font-lock-add-keywords
-     'haskell-mode
-     '(("-- \\(FIXME\\|TODO\\):" 1 font-lock-warning-face t)
-       ;; undefined could be improved with a look ahead a la elisp
-       ("[^(-- )][a-zA-Z]* \\(undefined\\)$" 1 font-lock-warning-face t)))
+  (font-lock-add-keywords
+   'haskell-mode
+   '(("-- \\(FIXME\\|TODO\\):" 1 font-lock-warning-face t)
+     ;; undefined could be improved with a look ahead a la elisp
+     ("[^(-- )][a-zA-Z]* \\(undefined\\)$" 1 font-lock-warning-face t)))
 
   (use-package flymake-flycheck)
 
   (use-package dante
     :ensure t
+    :defer t
     :after haskell-mode
     :commands 'dante-mode
     :init
@@ -332,18 +336,13 @@ Search Results: Use Same Buffer
 #+END_SRC
 
 #+BEGIN_SRC emacs-lisp
-(add-hook 'jasminejs-mode-hook (lambda () (jasminejs-add-snippets-to-yas-snippet-dirs)))
+;;(add-hook 'jasminejs-mode-hook (lambda () (jasminejs-add-snippets-to-yas-snippet-dirs)))
 #+END_SRC
 
 ** Nix
-   #+begin_src emacs-lisp
-     (use-package nix-mode)
-   #+end_src
-
-** Octave
-#+BEGIN_SRC emacs-lisp
-(add-to-list 'auto-mode-alist '("\\.m$" . octave-mode))
-#+END_SRC
+#+begin_src emacs-lisp
+  (use-package nix-mode)
+#+end_src
 
 ** PHP
 #+BEGIN_SRC emacs-lisp
@@ -372,8 +371,6 @@ Search Results: Use Same Buffer
                          ;;(setq c-basic-offset 2)
                          ;;(c-set-offset 'case-label '+) ;; used for properly indenting switch statements.
                          (lsp))))
-(setq lsp-python-ms-executable
-      "~/python-language-server/output/bin/Release/linux-x64/publish/Microsoft.Python.LanguageServer")
 #+END_SRC
 
 #+BEGIN_SRC emacs-lisp
