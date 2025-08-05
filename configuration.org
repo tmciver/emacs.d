@@ -190,25 +190,25 @@ Search Results: Use Same Buffer
                          (projectile-mode +1))))
 
   ;; Language Server Protocol (LSP)
-  ;; (use-package lsp-mode
-  ;;             :init (progn
-  ;;                     (setq lsp-headerline-breadcrumb-enable nil)
-  ;;                     (setq lsp-keymap-prefix "C-c l"))
-  ;;             ;; :hook (prog-mode . lsp-mode)
-  ;;             :commands lsp
-  ;;             ;;:bind (("M-." . lsp-find-definition))
-  ;;             )
+  (use-package lsp-mode
+    :init (progn
+            (setq lsp-headerline-breadcrumb-enable nil)
+            (setq lsp-keymap-prefix "C-c l")
+            (setq lsp-log-max 50000))
+    :hook (prog-mode . lsp-mode)
+    :commands lsp
+    :bind (("M-." . lsp-find-definition)))
   ;;
   ;; (require 'lsp-clients)
   ;; (require 'lsp-ui)
   ;; (add-hook 'lsp-mode-hook 'lsp-ui-mode)
   ;; (add-hook 'lsp-mode-hook 'lsp-enable-imenu)
 
-  ;; (use-package lsp-ui
-  ;;   :hook (prog-mode . lsp-ui-mode)
-  ;;   ;; :config
-  ;;   ;; (setq lsp-ui-doc-position 'bottom)
-  ;;   )
+  (use-package lsp-ui
+    :hook (prog-mode . lsp-ui-mode)
+    ;; :config
+    ;; (setq lsp-ui-doc-position 'bottom)
+    )
 
   (use-package magit)
 
@@ -270,7 +270,8 @@ Search Results: Use Same Buffer
            ("C-c C-n C-i" . 'haskell-process-do-info)
            ("C-c C-n C-c" . 'haskell-process-cabal-build)
            ("C-c C-n c" . 'haskell-process-cabal)
-           ("M-." . 'xref-find-definitions))
+                                          ;;("M-." . 'xref-find-definitions)
+           )
     :custom
     (haskell-tags-on-save t)
     (haskell-stylish-on-save t))
@@ -294,23 +295,23 @@ Search Results: Use Same Buffer
 
   (use-package flymake-flycheck)
 
-  (use-package dante
-    :ensure t
-    :defer t
-    :after haskell-mode
-    :commands 'dante-mode
-    :init
-    (add-hook 'haskell-mode-hook 'flymake-mode)
-    (remove-hook 'flymake-diagnostic-functions 'flymake-proc-legacy-flymake)
-    (add-hook 'haskell-mode-hook 'dante-mode)
-    (add-hook 'haskell-mode-hook
-              (defun my-fix-hs-eldoc ()
-                (setq eldoc-documentation-strategy #'eldoc-documentation-default)))
-    :config
-    (require 'flymake-flycheck)
-    (defalias 'flymake-hlint
-      (flymake-flycheck-diagnostic-function-for 'haskell-hlint))
-    (add-to-list 'flymake-diagnostic-functions 'flymake-hlint))
+  ;; (use-package dante
+  ;;   :ensure t
+  ;;   :defer t
+  ;;   :after haskell-mode
+  ;;   :commands 'dante-mode
+  ;;   :init
+  ;;   (add-hook 'haskell-mode-hook 'flymake-mode)
+  ;;   (remove-hook 'flymake-diagnostic-functions 'flymake-proc-legacy-flymake)
+  ;;   (add-hook 'haskell-mode-hook 'dante-mode)
+  ;;   (add-hook 'haskell-mode-hook
+  ;;             (defun my-fix-hs-eldoc ()
+  ;;               (setq eldoc-documentation-strategy #'eldoc-documentation-default)))
+  ;;   :config
+  ;;   (require 'flymake-flycheck)
+  ;;   (defalias 'flymake-hlint
+  ;;     (flymake-flycheck-diagnostic-function-for 'haskell-hlint))
+  ;;   (add-to-list 'flymake-diagnostic-functions 'flymake-hlint))
 
 #+END_SRC
 
