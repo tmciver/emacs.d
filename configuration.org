@@ -43,52 +43,53 @@
   (setq tags-revert-without-query 1)
 #+END_SRC
 
-Smooth scrolling.
+** Smooth scrolling.
 #+BEGIN_SRC emacs-lisp
 (setq scroll-step 1
       scroll-conservatively 10000)
 #+END_SRC
 
-Bell
+** Bell
 #+BEGIN_SRC emacs-lisp
 (setq ring-bell-function 'ignore)
 #+END_SRC
 
-Mouse scrolling
+** Mouse scrolling
 #+BEGIN_SRC emacs-lisp
 (setq mouse-wheel-scroll-amount '(1 ((shift) . 1) ((control) . nil)))
 (setq mouse-wheel-progressive-speed nil)
 #+END_SRC
 
-Scrolling without moving cursor
+** Scrolling without moving cursor
 #+BEGIN_SRC emacs-lisp
 (global-set-key "\M-n" "\C-u1\C-v")
 (global-set-key "\M-p" "\C-u1\M-v")
 #+END_SRC
 
-Truncating Long Lines
+** Truncating Long Lines
 #+BEGIN_SRC emacs-lisp
 ;;(set-default 'truncate-lines t)
 #+END_SRC
 
+** Column Number
 #+BEGIN_SRC emacs-lisp
 (setq-default column-number-mode t)
 #+END_SRC
 
-Fill column stuff
+** Fill Column Indicator
 #+BEGIN_SRC emacs-lisp
   ;; (use-package fill-column-indicator
   ;;   :config (setq-default auto-fill-mode t)
   ;;           (setq-default fill-column 80))
 #+END_SRC
 
-RevealJS
+** RevealJS
 #+BEGIN_SRC emacs-lisp
   (use-package ox-reveal)
   (use-package htmlize)
 #+END_SRC
 
-Custom
+** Custom
 #+BEGIN_SRC emacs-lisp
   (custom-set-variables
    ;; custom-set-variables was added by Custom.
@@ -99,18 +100,18 @@ Custom
    )
 #+END_SRC
 
-Org Mode
+** Org Mode
 #+BEGIN_SRC emacs-lisp
   (use-package org)
 #+END_SRC
 
-Ace Jump Mode
+** Ace Jump Mode
 #+BEGIN_SRC emacs-lisp
   ;; (use-package ace-jump-mode
   ;;  :bind ("C-." . ace-jump-mode))
 #+END_SRC
 
-Treemacs
+** Treemacs
 #+begin_src emacs-lisp
   (use-package treemacs
     :config (progn
@@ -122,19 +123,19 @@ Treemacs
     :after (treemacs projectile))
 #+end_src
 
-Which-key
+** Which-key
 #+begin_src emacs-lisp
   (use-package which-key
     :config (which-key-mode))
 #+end_src
 
-Direnv
+** Direnv
 #+begin_src emacs-lisp
   (use-package direnv
     :config (direnv-mode))
 #+end_src
 
-Web Mode
+** Web Mode
 #+BEGIN_SRC emacs-lisp
 ;;(setq web-mode-content-types-alist '(("jsx" . "\\.js[x]?\\'")))
   (add-hook 'web-mode-hook
@@ -146,7 +147,7 @@ Web Mode
             (message "now set to: %s" web-mode-content-type))))
 #+END_SRC
 
-Search Results: Use Same Buffer
+** Search Results: Use Same Buffer
 #+begin_src emacs-lisp
   (add-to-list 'display-buffer-alist '("*grep" (display-buffer-reuse-window
                                                 display-buffer-same-window)))
@@ -157,6 +158,15 @@ Search Results: Use Same Buffer
 ** Window Navigation
 #+begin_src emacs-lisp
   (windmove-default-keybindings)
+#+end_src
+
+** Keep Cursor Centered Verticaly
+#+begin_src emacs-lisp
+  (use-package centered-cursor-mode
+    :demand
+    :config
+    ;; Optional, enables centered-cursor-mode in all buffers.
+    (global-centered-cursor-mode))
 #+end_src
 
 * Theming
